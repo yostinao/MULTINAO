@@ -1,37 +1,6 @@
+
 @import "tailwindcss";
-
-@theme {
-  --color-midnight: #080D16;
-  --color-navy: #111827;
-  --color-slate-custom: #243244;
-  --color-electric: #3B82F6;
-  --color-ice: #F1F5F9;
-}
-
-:root {
-  font-family: Inter, sans-serif;
-  color: #F1F5F9;
-  background-color: #080D16;
-  color-scheme: dark;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-#root {
-  min-height: 100vh;
-}
-
-button {
-  cursor: pointer;
-}
-
-* {
-  box-sizing: border-box;
-}
+@import "./styles/theme.css";
+@import "./styles/global.css";
+@import "./styles/animations.css";
+@import "./styles/build.css";

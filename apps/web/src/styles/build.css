@@ -1,0 +1,56 @@
+
+.build-arena {
+  display: grid;
+  grid-template-columns: var(--arena-columns);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+}
+
+.build-arena-player {
+  width: 100%;
+  min-width: 0;
+}
+
+.build-arena-roulette {
+  width: 100%;
+  min-width: 0;
+}
+
+.build-arena-roulette > section {
+  width: 100%;
+}
+
+.build-arena-roulette > section > div {
+  max-width: 280px;
+  width: 100%;
+}
+
+.build-arena-roulette button {
+  max-width: 280px;
+}
+
+@media (max-width: 1023px) {
+  .build-arena {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .build-arena-roulette {
+    grid-row: 1;
+    max-width: 280px;
+    justify-self: center;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .build-arena {
+    gap: 10px;
+  }
+
+  .build-arena-player {
+    align-self: center;
+  }
+}

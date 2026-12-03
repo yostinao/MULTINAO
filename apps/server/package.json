@@ -11,5 +11,8 @@
   "devDependencies": {
     "typescript": "^7.0.2",
     "wrangler": "^4.171.0"
+  },
+  "dependencies": {
+    "@multinao/shared": "0.3.0"
   }
 }

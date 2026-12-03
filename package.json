@@ -1,6 +1,6 @@
 {
   "name": "multinao",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Plataforma competitiva de minijuegos de cultura geek.",
   "workspaces": [
@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "sharp": "^0.35.6",
     "vitest": "^5.1.2"
   },
   "scripts": {
@@ -20,7 +21,11 @@
     "build": "npm run build --workspace apps/web",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "images:prepare": "node scripts/prepare-character-images.mjs",
+    "images:check": "node scripts/check-character-images.mjs",
+    "images:portraits": "node scripts/process-portraits.mjs",
+    "validate:catalog": "vitest run tests/unit/catalog-integrity.test.ts"
   },
   "type": "module"
 }

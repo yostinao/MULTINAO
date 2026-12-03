@@ -1,32 +1,92 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# MULTINAO
 
-Currently, two official plugins are available:
+Plataforma competitiva de minijuegos de cultura geek.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Estado del proyecto
 
-## React Compiler
+- Versión: v0.2.0
+- Estado: En desarrollo
+- Universo inicial: My Hero Academia
+- Minijuego inicial: Build
+- Plataformas: PC y dispositivos móviles
+- Jugadores: Hasta 4
+- Sistema de diseño: Eclipse
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the Oxlint configuration
+### Frontend
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- Motion
+- React Router
+- Lucide
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### Backend
+- Cloudflare Workers
+- Wrangler
+- Durable Objects (planificado)
+- Supabase (planificado)
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+### Herramientas
+- npm Workspaces
+- Git
+- Vitest
+- Playwright
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Instalación
+
+npm install
+
+## Desarrollo
+
+Frontend:
+npm run dev:web
+
+Backend:
+npm run dev:server
+
+## Pruebas
+
+Pruebas unitarias:
+npm test
+
+Pruebas de integración:
+npm run test:e2e
+
+## Compilación
+
+npm run build
+
+## Estado de las pruebas
+
+- Vitest: 2 pruebas aprobadas.
+- Playwright: 58 pruebas aprobadas.
+- Compilación: sin errores.
+
+## Hoja de ruta
+
+- [x] v0.1.0 - Fundamentos
+- [x] v0.2.0 - Interfaz y diseño
+- [ ] v0.3.0 - Contenido y personajes
+- [ ] v0.4.0 - Motor de Build
+- [ ] v0.5.0 - Inteligencia artificial
+- [ ] v0.6.0 - Multijugador online
+- [ ] v0.7.0 - Cuentas y perfiles
+- [ ] v0.8.0 - Partidas personalizadas
+- [ ] v0.9.0 - Audio y acabado visual
+- [ ] v1.0.0 - Primera versión estable
+
+## Distribución
+
+Proyecto privado en desarrollo.
+
+## Estado funcional
+
+Las interfaces están implementadas.
+Las partidas, salas y estadísticas utilizan
+simulaciones locales durante el desarrollo.
+
+Todavía no existe un sistema multijugador real.

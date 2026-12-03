@@ -1,0 +1,22 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 120 120"
+>
+  <title>MULTINAO</title>
+
+  <polygon
+    points="60,5 108,32 108,88 60,115 12,88 12,32"
+    fill="#111827"
+    stroke="#3B82F6"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+
+  <path
+    d="M35 85 V35 L60 60 L85 35 V85"
+    fill="none"
+    stroke="#F1F5F9"
+    stroke-width="9"
+    stroke-linejoin="bevel"
+  />
+</svg>
