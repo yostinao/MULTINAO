@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+
+# Compilaciones
+dist/
+build/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Cloudflare
+.wrangler/
+
+# Vercel
+.vercel/
+
+# Pruebas
+coverage/
+playwright-report/
+test-results/
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
