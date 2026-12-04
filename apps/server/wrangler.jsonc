@@ -1,9 +1,13 @@
+
 {
   "name": "multinao-server",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-03",
   "dev": {
     "port": 8787
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://multinao-web.vercel.app"
   },
   "durable_objects": {
     "bindings": [
