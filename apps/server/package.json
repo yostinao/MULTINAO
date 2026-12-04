@@ -1,6 +1,6 @@
 {
   "name": "@multinao/server",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,6 +13,6 @@
     "wrangler": "^4.171.0"
   },
   "dependencies": {
-    "@multinao/shared": "0.4.0"
+    "@multinao/shared": "0.5.0"
   }
 }

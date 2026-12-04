@@ -233,9 +233,12 @@ export default function LiveBuildPage() {
           </div>
 
           <p className="text-xs text-muted">
-            Las dificultades utilizan temporalmente
-            la misma CPU aleatoria.
-          </p>
+            {{
+                easy: 'La CPU toma decisiones principalmente aleatorias.',
+                normal: 'La CPU evalúa atributos y utiliza rerolls estratégicos.',
+                hard: 'La CPU optimiza sus atributos y calcula el beneficio esperado de sus rerolls.',
+            }[difficulty]}
+            </p>
 
           {error && (
             <p role="alert" className="text-danger">

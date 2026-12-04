@@ -24,7 +24,6 @@ import {
 } from './engine.actions'
 
 import {
-  getFreeAttributes,
   tickEngine,
 } from './engine.timeout'
 
@@ -33,8 +32,12 @@ import {
 } from './engine.snapshot'
 
 import {
-  pickRandomItem,
-} from '../random/random.utils'
+  decideBotAction,
+} from '../ai/bot.strategy'
+
+import {
+  getBotReactionTime,
+} from '../ai/bot.timing'
 
 import type {
   EngineState,
@@ -44,6 +47,9 @@ export interface BuildSession {
   token: string
   playerId: string
   state: EngineState
+  instantBots: boolean
+  botReadyAt: number | null
+  botRoundNumber: number | null
 }
 
 export function isCreateCpuMatchRequest(
@@ -107,9 +113,6 @@ export function isPublicMatchAction(
   )
 }
 
-// CPU provisional para comprobar la conexión.
-// Las tres dificultades reales llegarán en v0.5.0.
-
 function processBotActions(
   state: EngineState,
   now: number,
@@ -125,47 +128,154 @@ function processBotActions(
 
   let next = state
 
-  const bots = state.players.filter(
-    (player) =>
-      player.type === 'bot' &&
-      !player.roundCompleted,
-  )
+  const botIds = state.players
+    .filter(
+      (player) =>
+        player.type === 'bot' &&
+        !player.roundCompleted,
+    )
+    .map((player) => player.id)
 
-  for (const bot of bots) {
-    if (
-      next.status !== 'playing' ||
-      next.round?.number !== roundNumber
+  for (const botId of botIds) {
+    const maximumActions =
+      state.settings.rerolls + 1
+
+    for (
+      let attempt = 0;
+      attempt < maximumActions;
+      attempt++
     ) {
-      break
-    }
+      if (
+        next.status !== 'playing' ||
+        next.round?.number !== roundNumber
+      ) {
+        return next
+      }
 
-    const attribute = pickRandomItem(
-      getFreeAttributes(bot),
-    )
+      const bot = next.players.find(
+        (player) => player.id === botId,
+      )
 
-    if (!attribute) continue
+      if (!bot || bot.roundCompleted) {
+        break
+      }
 
-    const result = applyEngineAction(
-      next,
-      {
-        type: 'assign-character',
-        playerId: bot.id,
-        attribute,
-      },
-      now,
-    )
+      const decision =
+        decideBotAction(next, bot)
 
-    if (result.success) {
+      if (!decision) {
+        break
+      }
+
+      const action =
+        decision.type === 'reroll'
+          ? {
+              type: 'reroll' as const,
+              playerId: bot.id,
+            }
+          : {
+              type: 'assign-character' as const,
+              playerId: bot.id,
+              attribute: decision.attribute,
+            }
+
+      const result = applyEngineAction(
+        next,
+        action,
+        now,
+      )
+
+      if (!result.success) {
+        break
+      }
+
       next = result.state
+
+      if (decision.type === 'assign-character') {
+        break
+      }
     }
   }
 
   return next
 }
 
+function updateSessionBots(
+  session: BuildSession,
+  now: number,
+): void {
+  const state = session.state
+
+  if (
+    state.status !== 'playing' ||
+    !state.round
+  ) {
+    session.botReadyAt = null
+    session.botRoundNumber = null
+    return
+  }
+
+  if (session.instantBots) {
+    session.state =
+      processBotActions(state, now)
+
+    return
+  }
+
+  const pendingBots = state.players.filter(
+    (player) =>
+      player.type === 'bot' &&
+      !player.roundCompleted,
+  )
+
+  if (pendingBots.length === 0) {
+    session.botReadyAt = null
+    return
+  }
+
+  if (
+    session.botRoundNumber !==
+    state.round.number ||
+    session.botReadyAt === null
+  ) {
+    session.botRoundNumber =
+      state.round.number
+
+    const delay = Math.max(
+      ...pendingBots.map((bot) =>
+        getBotReactionTime(
+          bot.difficulty ?? 'normal',
+        ),
+      ),
+    )
+
+    session.botReadyAt = Math.min(
+      state.round.startedAt + delay,
+      state.round.endsAt - 1,
+    )
+  }
+
+  if (now < session.botReadyAt) {
+    return
+  }
+
+  session.state =
+    processBotActions(state, now)
+
+  session.botReadyAt = null
+
+  if (
+    session.state.round?.number !==
+    state.round.number
+  ) {
+    updateSessionBots(session, now)
+  }
+}
+
 export function createCpuSession(
   input: CreateCpuMatchRequest,
   now = Date.now(),
+  instantBots = true,
 ): BuildSession {
   if (!isCreateCpuMatchRequest(input)) {
     throw new Error('INVALID_REQUEST')
@@ -197,24 +307,30 @@ export function createCpuSession(
     now,
   })
 
-  return {
+  const session: BuildSession = {
     token: crypto.randomUUID(),
     playerId,
-    state: processBotActions(
-      startMatch(waiting, now),
-      now,
-    ),
+    state: startMatch(waiting, now),
+    instantBots,
+    botReadyAt: null,
+    botRoundNumber: null,
   }
+
+  updateSessionBots(session, now)
+
+  return session
 }
 
 export function refreshSession(
   session: BuildSession,
   now = Date.now(),
 ): PublicMatchSnapshot {
-  session.state = processBotActions(
-    tickEngine(session.state, now),
+  session.state = tickEngine(
+    session.state,
     now,
   )
+
+  updateSessionBots(session, now)
 
   return createPublicSnapshot(
     session.state,
@@ -275,10 +391,9 @@ export function executeSessionAction(
     throw new Error(result.error)
   }
 
-  session.state = processBotActions(
-    result.state,
-    now,
-  )
+  session.state = result.state
+
+  updateSessionBots(session, now)
 
   return createPublicSnapshot(
     session.state,

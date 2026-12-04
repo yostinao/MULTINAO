@@ -17,3 +17,5 @@ export * from './random/character-pool'
 export * from './scoring/scoring.types'
 export * from './scoring/scoring.utils'
 export * from './scoring/build.scoring'
+
+export * from './ai/bot.strategy'
