@@ -14,7 +14,7 @@ export default function MainLayout() {
       <footer className="shrink-0 border-t border-slate-custom/50 px-5 py-3">
         <div className="mx-auto flex max-w-400 items-center justify-between gap-3 text-xs text-muted">
           <span>MULTINAO</span>
-          <span>v0.2.0 · En desarrollo</span>
+          <span>v0.6.0 · Alpha</span>
         </div>
       </footer>
     </div>

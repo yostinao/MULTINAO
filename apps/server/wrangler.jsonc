@@ -4,5 +4,27 @@
   "compatibility_date": "2026-12-03",
   "dev": {
     "port": 8787
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BUILD_ROOMS",
+        "class_name": "BuildRoom"
+      },
+      {
+        "name": "CPU_MATCHES",
+        "class_name": "CpuMatch"
+      }
+    ]
+  },
+  "exports": {
+    "BuildRoom": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    },
+    "CpuMatch": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
   }
 }

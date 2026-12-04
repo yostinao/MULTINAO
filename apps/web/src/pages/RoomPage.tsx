@@ -1,5 +1,7 @@
 
 import { useState } from 'react'
+import OnlineRoomPage from '../features/rooms/OnlineRoomPage'
+import { useNavigate } from 'react-router'
 import {
   Link,
   useParams,
@@ -71,6 +73,8 @@ export default function RoomPage() {
   const { code } = useParams()
   const [params] = useSearchParams()
 
+  if (params.get('mode') !== 'cpu') return <OnlineRoomPage key={code} code={(code ?? '').toUpperCase()} />
+
   return (
     <RoomContent
       key={`${code}-${params.toString()}`}
@@ -87,6 +91,7 @@ function RoomContent({
   code: string
   initialSettings: RoomSettings
 }) {
+  const navigate = useNavigate()
   const [settings, setSettings] =
     useState<RoomSettings>(initialSettings)
 
@@ -500,9 +505,7 @@ function RoomContent({
             disabled={!canStart}
             className="w-full"
             onClick={() =>
-              setNotice(
-                'Sala preparada. El motor de Build todavía está en desarrollo.',
-              )
+              navigate(`/jugar/build/cpu?difficulty=${settings.difficulty}&rules=${settings.rules}&roundTime=${settings.roundTime}&rerolls=${settings.rerolls}`)
             }
           >
             <Play size={18} />

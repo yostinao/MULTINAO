@@ -1,6 +1,6 @@
 {
   "name": "multinao",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "Plataforma competitiva de minijuegos de cultura geek.",
   "workspaces": [
@@ -25,7 +25,8 @@
     "images:prepare": "node scripts/prepare-character-images.mjs",
     "images:check": "node scripts/check-character-images.mjs",
     "images:portraits": "node scripts/process-portraits.mjs",
-    "validate:catalog": "vitest run tests/unit/catalog-integrity.test.ts"
+    "validate:catalog": "vitest run tests/unit/catalog-integrity.test.ts",
+    "typecheck:server": "npm run typecheck --workspace apps/server"
   },
   "type": "module"
 }

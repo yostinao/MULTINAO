@@ -34,7 +34,7 @@ export function createBot(
   difficulty: Difficulty = 'normal',
 ): RoomPlayer {
   return {
-    id: crypto.randomUUID(),
+    id: `preview-bot-${Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')}`,
     name: `CPU ${DIFFICULTY_LABELS[difficulty]}`,
     type: 'bot',
     isHost: false,

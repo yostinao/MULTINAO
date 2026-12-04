@@ -412,7 +412,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-4 text-center text-xs text-muted">
-                Sistema de salas en desarrollo.
+                Necesitarás el código privado y un nombre de jugador.
               </p>
             </Card>
           </motion.div>

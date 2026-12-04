@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 
 import {
   Trophy,
@@ -10,6 +11,7 @@ import {
 
 import type {
   PublicBotDifficulty,
+  CreateCpuMatchRequest,
   PublicMatchPlayer,
 } from '@multinao/shared'
 
@@ -166,12 +168,15 @@ function BuildPanel({
 
 export default function LiveBuildPage() {
   const session = useBuildSession()
+  const [params] = useSearchParams()
+  const requested = params.get('difficulty')
+  const cpuSettings: CreateCpuMatchRequest['settings'] = params.get('rules') === 'custom' ? { rules: 'custom', roundTime: Number(params.get('roundTime') ?? 30), rerolls: Number(params.get('rerolls') ?? 2) } : undefined
 
   const [username, setUsername] =
     useState('Jugador')
 
   const [difficulty, setDifficulty] =
-    useState<PublicBotDifficulty>('normal')
+    useState<PublicBotDifficulty>(requested === 'easy' || requested === 'hard' ? requested : 'normal')
 
   const {
     match,
@@ -254,6 +259,7 @@ export default function LiveBuildPage() {
               void session.start(
                 username,
                 difficulty,
+                cpuSettings,
               )
             }
           >
@@ -360,6 +366,7 @@ export default function LiveBuildPage() {
               void session.start(
                 username,
                 difficulty,
+                cpuSettings,
               )
             }
           >
@@ -418,7 +425,7 @@ export default function LiveBuildPage() {
               }
             `}
           >
-            00:{String(remaining).padStart(2, '0')}
+            {String(Math.floor(remaining / 60)).padStart(2, '0')}:{String(remaining % 60).padStart(2, '0')}
           </p>
         </div>
 
@@ -455,6 +462,7 @@ export default function LiveBuildPage() {
             localPlayer?.remainingRerolls ?? 0
           }
           maxRerolls={match.settings.rerolls}
+          waiting={localPlayer?.roundCompleted}
           onReroll={() => {
             if (!loading && remaining > 0) {
               void session.reroll()

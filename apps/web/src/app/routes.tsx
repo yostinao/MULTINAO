@@ -66,6 +66,8 @@ export default function AppRoutes() {
           element={<BuildSetupPage />}
         />
 
+        <Route path="/jugar/build/cpu" element={<LiveBuildPage />} />
+
         <Route
           path="/sala/:code"
           element={<RoomPage />}

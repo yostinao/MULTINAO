@@ -25,7 +25,7 @@ export function secureRandomInteger(
   let value: number
 
   do {
-    globalThis.crypto.getRandomValues(buffer)
+    crypto.getRandomValues(buffer)
     value = buffer[0]
   } while (value >= limit)
 

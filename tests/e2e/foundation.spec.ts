@@ -47,21 +47,21 @@ test('El formulario para unirse a salas funciona', async ({ page }) => {
 
   await expect(dialog).toBeVisible()
 
-  await dialog.getByLabel('Código de sala').fill('abc123')
+  await dialog.getByLabel('Código de sala').fill('abc234')
 
   await expect(
     dialog.getByLabel('Código de sala'),
-  ).toHaveValue('ABC123')
+  ).toHaveValue('ABC234')
 
   await dialog.getByRole('link', {
     name: 'Unirse a la sala',
   }).click()
 
-  await expect(page).toHaveURL(/\/sala\/ABC123$/)
+  await expect(page).toHaveURL(/\/sala\/ABC234$/)
 
   await expect(
     page.getByRole('heading', {
-      name: 'Sala de juego',
+      name: 'Unirse a sala ABC234',
       exact: true,
     }),
   ).toBeVisible()
@@ -132,7 +132,7 @@ test('La selección de modalidades de Build funciona', async ({ page }) => {
     exact: true,
   }).click()
 
-  await expect(page).toHaveURL(/\/sala\/[A-Z0-9]{6}\?/)
+  await expect(page).toHaveURL(/\/sala\/[A-Z0-9]{6}$/)
 
   await expect(
     page.getByLabel('Formato', { exact: true }),
@@ -169,48 +169,21 @@ test('El lobby contra CPU funciona', async ({ page }) => {
   ).toBeEnabled()
 })
 
-test('Se pueden añadir y eliminar bots', async ({ page }) => {
-  await page.goto(
-    '/sala/ABC123?mode=online&format=ffa4',
-  )
-
-  await expect(
-    page.getByRole('button', {
-      name: 'Añadir CPU',
-    }),
-  ).toHaveCount(3)
-
-  await page.getByRole('button', {
-    name: 'Añadir CPU',
-  }).first().click()
-
-  await expect(
-    page.getByRole('heading', {
-      name: 'CPU Normal',
-      exact: true,
-    }),
-  ).toBeVisible()
-
-  await page.getByLabel(
-    'Dificultad de CPU Normal',
-  ).selectOption('hard')
-
-  await expect(
-    page.getByRole('heading', {
-      name: 'CPU Difícil',
-      exact: true,
-    }),
-  ).toBeVisible()
-
-  await page.getByRole('button', {
-    name: 'Eliminar CPU Difícil',
-  }).click()
-
-  await expect(
-    page.getByRole('button', {
-      name: 'Añadir CPU',
-    }),
-  ).toHaveCount(3)
+test('Se pueden añadir y eliminar bots en una sala real', async ({ page }) => {
+  await page.goto('/jugar/build')
+  await page.getByRole('button', { name: /Multijugador/ }).click()
+  await page.getByRole('button', { name: 'Todos contra todos (4)', exact: true }).click()
+  await page.getByRole('button', { name: 'Crear sala', exact: true }).click()
+  await expect(page.getByText('Conectado', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Añadir CPU' })).toHaveCount(3)
+  await page.getByRole('button', { name: 'Añadir CPU' }).first().click()
+  await expect(page.getByRole('heading', { name: 'CPU 1', exact: true })).toBeVisible()
+  await page.getByLabel('Dificultad').selectOption('hard')
+  await expect(page.getByLabel('Dificultad')).toHaveValue('hard')
+  await page.getByRole('button', { name: 'Eliminar CPU' }).click()
+  await expect(page.getByRole('button', { name: 'Añadir CPU' })).toHaveCount(3)
+  await page.getByRole('button', { name: 'Abandonar sala' }).click()
+  await expect(page).toHaveURL(/\/$/)
 })
 
 test('El backend de MULTINAO responde', async ({ request }) => {

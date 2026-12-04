@@ -1,5 +1,7 @@
 
 import { useState } from 'react'
+import { DEFAULT_ONLINE_ROOM_SETTINGS } from '@multinao/shared'
+import { createOnlineRoom, saveCredentials, roomError } from '../features/rooms/online.api'
 import { Link, useNavigate } from 'react-router'
 import { motion } from 'motion/react'
 
@@ -42,7 +44,17 @@ export default function BuildSetupPage() {
   const [format, setFormat] =
     useState<GameFormat>('1v1')
 
-  function prepareRoom() {
+  const [username, setUsername] = useState('Invitado')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function prepareRoom() {
+    if (busy) return
+    if (mode === 'online') {
+      setBusy(true); setError('')
+      try { const result = await createOnlineRoom({ username, settings: { ...DEFAULT_ONLINE_ROOM_SETTINGS, format, rules } }); saveCredentials(result); navigate(`/sala/${result.room.code}`) }
+      catch(e) { setError(roomError(e)) } finally { setBusy(false) }
+      return
+    }
     const code = createPreviewRoomCode()
 
     const params = new URLSearchParams({
@@ -350,10 +362,13 @@ export default function BuildSetupPage() {
               : 'Podrás modificar las reglas en la sala de juego.'}
           </p>
 
+          {mode === 'online' && <label className="block">Tu nombre<input value={username} maxLength={24} onChange={e=>setUsername(e.target.value)} className="block w-full rounded-control border border-slate-custom bg-midnight p-3"/></label>}
+          {error && <p role="alert" className="text-danger">{error}</p>}
           <Button
             size="lg"
             className="w-full"
-            onClick={prepareRoom}
+            disabled={busy || (mode === 'online' && !username.trim())}
+            onClick={() => void prepareRoom()}
           >
             {mode === 'cpu'
               ? 'Preparar partida'

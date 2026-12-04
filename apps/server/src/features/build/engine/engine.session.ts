@@ -1,3 +1,4 @@
+import { isValidEngineSettings } from '../validation/settings.validation'
 
 import {
   BUILD_ATTRIBUTE_KEYS,
@@ -64,6 +65,12 @@ export function isCreateCpuMatchRequest(
   }
 
   const input = value as Record<string, unknown>
+
+  if (input.settings !== undefined) {
+    if (!input.settings || typeof input.settings !== 'object' || Array.isArray(input.settings)) return false
+    const settings = input.settings as NonNullable<CreateCpuMatchRequest['settings']>
+    if (!isValidEngineSettings({ ...STANDARD_ENGINE_SETTINGS, rules: settings.rules, roundTime: settings.roundTime, rerolls: settings.rerolls })) return false
+  }
 
   return (
     typeof input.username === 'string' &&
@@ -288,6 +295,7 @@ export function createCpuSession(
 
     settings: {
       ...STANDARD_ENGINE_SETTINGS,
+      ...(input.settings ? { rules: input.settings.rules, roundTime: input.settings.roundTime, rerolls: input.settings.rerolls } : {}),
     },
 
     players: [

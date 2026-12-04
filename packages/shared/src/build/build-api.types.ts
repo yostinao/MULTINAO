@@ -40,6 +40,8 @@ export interface PublicMatchPlayer {
   remainingRerolls: number
   roundCompleted: boolean
   connected: boolean
+  controlledByBot?: boolean
+  abandoned?: boolean
 }
 
 export interface PublicMatchSnapshot {
@@ -61,6 +63,7 @@ export interface PublicMatchSnapshot {
   } | null
 
   serverTime: number
+  duration?: number
   result: PublicBuildResult | null
 
   outcome:
@@ -73,6 +76,7 @@ export interface PublicMatchSnapshot {
 export interface CreateCpuMatchRequest {
   username: string
   difficulty: PublicBotDifficulty
+  settings?: Pick<PublicMatchSettings, 'rules' | 'roundTime' | 'rerolls'>
 }
 
 export interface CreateCpuMatchResponse {

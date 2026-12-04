@@ -81,6 +81,7 @@ export function createPublicSnapshot(
         player.roundCompleted,
 
       connected: player.connected,
+      abandoned: player.abandoned,
     })),
 
     round: state.round
@@ -92,6 +93,7 @@ export function createPublicSnapshot(
       : null,
 
     serverTime: now,
+    duration: scoring?.duration,
     result,
     outcome,
   }

@@ -1,9 +1,12 @@
+
 # Dependencias
 node_modules/
 
 # Compilaciones
 dist/
-build/
+/build/
+/apps/*/build/
+/packages/*/build/
 
 # Variables de entorno
 .env
@@ -22,6 +25,9 @@ build/
 coverage/
 playwright-report/
 test-results/
+
+# Recursos gráficos originales
+/assets-source/
 
 # Archivos temporales
 *.log

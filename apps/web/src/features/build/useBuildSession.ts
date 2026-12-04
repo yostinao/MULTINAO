@@ -7,6 +7,7 @@ import {
 
 import type {
   PublicMatchSnapshot,
+  CreateCpuMatchRequest,
   PublicBotDifficulty,
   PublicMatchAction,
   BuildAttributeKey,
@@ -75,6 +76,7 @@ export function useBuildSession() {
   async function start(
     username: string,
     difficulty: PublicBotDifficulty,
+    settings?: CreateCpuMatchRequest['settings'],
   ) {
     if (busyRef.current) return
 
@@ -93,6 +95,7 @@ export function useBuildSession() {
       const response = await createCpuMatch({
         username,
         difficulty,
+        settings,
       })
 
       if (!mountedRef.current) {

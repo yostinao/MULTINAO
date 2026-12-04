@@ -30,6 +30,7 @@ interface CharacterRouletteProps {
   rerolls: number
   maxRerolls: number
   finished?: boolean
+  waiting?: boolean
   onReroll: () => void
 }
 
@@ -80,6 +81,7 @@ export default function CharacterRoulette({
   rerolls,
   maxRerolls,
   finished = false,
+  waiting = false,
   onReroll,
 }: CharacterRouletteProps) {
   return (
@@ -174,13 +176,13 @@ export default function CharacterRoulette({
               <h2 className="text-lg font-bold">
                 {finished
                   ? 'Build completada'
-                  : 'Sin personajes disponibles'}
+                  : waiting ? 'Selección confirmada' : 'Sin personajes disponibles'}
               </h2>
 
               <p className="text-xs text-muted">
                 {finished
                   ? 'Has asignado tus siete atributos.'
-                  : 'No quedan personajes disponibles.'}
+                  : waiting ? 'Esperando a los demás participantes.' : 'No quedan personajes disponibles.'}
               </p>
             </motion.div>
           )}
@@ -193,6 +195,7 @@ export default function CharacterRoulette({
         disabled={
           rerolls === 0 ||
           finished ||
+          waiting ||
           !character
         }
         onClick={onReroll}
