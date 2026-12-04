@@ -15,6 +15,8 @@ import PlaceholderPage from '../pages/PlaceholderPage'
 import NotFoundPage from '../pages/NotFoundPage'
 import UIKitPage from '../pages/UIKitPage'
 
+import LiveBuildPage from '../features/build/LiveBuildPage'
+
 const pages = [
   {
     path: '/partida/:id',
@@ -79,6 +81,11 @@ export default function AppRoutes() {
             <Route
               path="/dev/build"
               element={<BuildGamePage />}
+            />
+
+            <Route
+              path="/dev/build-live"
+              element={<LiveBuildPage />}
             />
 
             <Route

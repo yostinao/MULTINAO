@@ -13,6 +13,6 @@
     "wrangler": "^4.171.0"
   },
   "dependencies": {
-    "@multinao/shared": "0.3.0"
+    "@multinao/shared": "0.4.0"
   }
 }

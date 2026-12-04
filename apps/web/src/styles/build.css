@@ -54,3 +54,45 @@
     align-self: center;
   }
 }
+
+.live-build-page {
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding: 16px 24px;
+  box-sizing: border-box;
+}
+
+.live-build-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  width: 100%;
+}
+
+.live-build-arena > * {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .live-build-arena {
+    grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .live-build-arena {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live-build-page {
+    padding: 12px;
+  }
+
+  .live-build-arena > :nth-child(2) {
+    grid-row: 1;
+  }
+}
